@@ -51,6 +51,7 @@ Custom légitimes (pas d'équivalent natif) : score maison, déjà client, conta
 - Noms de personnes souvent mélangés (« Prénom Nom, poste, Agence X ») → séparer à l'import, laisser vide si ambigu.
 - Personnes **rattachées à la mauvaise organisation** → ne jamais déduire « client » du domaine email d'une personne ; client = organisation avec **deal gagné**, retrouvée par email exact, site de l'org, domaine partagé par l'org, ou nom identique.
 - Segment / site web des orgs = champs custom (lire les clés via l'API).
+- **n8n : le nœud Pipedrive « deal → Get many » refuse le filtre statut « tous sauf supprimés »** (`all_not_deleted` → 400 « Validation failed: status ») alors que l'API v1 l'accepte. Lire deals, personnes et organisations avec un nœud HTTP Request sur `https://api.pipedrive.com/v1/deals?status=all_not_deleted&limit=500` (identifiant Pipedrive prédéfini, pagination `start` = `{{ $pageCount * 500 }}`, fin quand `additional_data.pagination.more_items_in_collection` est faux) : chaque item est une page, aplatir `data`. Ce genre d'erreur ne se voit qu'à l'exécution : tester tout workflow avant son premier passage programmé (déclencheur webhook en simulation si l'API ne permet pas de le lancer).
 
 ## 5. Sources officielles gratuites (pas besoin d'Apify)
 - Communes + population : `geo.api.gouv.fr/communes?fields=nom,code,population,codeDepartement` (un seul appel = référence TAM).
