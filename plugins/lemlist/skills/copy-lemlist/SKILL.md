@@ -79,10 +79,10 @@ Livrable de l'étape : la fiche d'angles rangée dans le repo client, validée.
    LI2, invite, tâches) et vérifier les sorties (`sendToAnotherCampaign`).
 
 ## 2. Structure de séquence recommandée (benchmark 2026)
-- **Pas de condition « a ouvert »** (Apple Mail précharge le pixel, scanners
-  d'entreprise). Branches automatiques fiables : « a répondu » (stop) et, à la rigueur,
-  « a cliqué » vers une campagne chaude. Le reste se lit sur la LP par UTM. Si Romain
-  garde un arbre ouvert / non ouvert, l'écrire en le disant.
+- **Arbre et A/B : suivre la skill `regles-lemlist`** (tout en A/B ; après chaque
+  mail « a ouvert » puis « a cliqué » ; les cliqueurs sortent ; une phrase par ligne).
+  L'ouverture reste un signal bruité (Apple Mail, scanners) : juger au clic et à la
+  réponse, mesurer sur la LP par UTM.
 - **4 mails maximum** : J0, J+3, J+7, J+14 (break-up). Au-delà, plaintes ×3. Les 3
   premiers dans le même fil, le break-up en nouveau fil.
 - **Mail 1 sans lien** de préférence ; lien au mail 2. Si lien au mail 1 : tracking
