@@ -13,7 +13,7 @@ Rangé par thème, dans l'ordre du travail sur un client. Un bloc = un plugin = 
 | Bloc | Plugin | Skills | Sert à |
 |---|---|---|---|
 | 1. Stratégie | `gtm-strategy` | 8 | Quoi vendre, à qui, combien ça pèse |
-| 2. Outbound | `lemlist` | 11 | Trouver les comptes et leur écrire |
+| 2. Outbound | `lemlist` | 12 | Trouver les comptes et leur écrire |
 | 3. Pub payante | `paid-ads` | 11 | Meta et Google Ads |
 | 4. CRM et automatisation | `revops` | 3 | n8n, doublons, pipe |
 | 5. Outils web | `tools` | 3 | Scraper, crawler, transcripts |
@@ -28,7 +28,7 @@ Chaque skill lit les fichiers produits par les précédentes, puis propose la su
 ```
 offer-builder → icp-builder → persona-builder → [market-research · market-sizing · tam] → abm
    → list-builder (+ trigger-finder, niche-data-finder) → outbound-campaign-architect
-   → cold-email-writer · linkedin-outreach · cold-call-script → copy-review → copy-lemlist
+   → cold-email-writer · linkedin-outreach · cold-call-script → copy-review → regles-lemlist · copy-lemlist
    → reply-handler → outbound-analyst → pipeline-analysis
 ```
 
@@ -51,7 +51,7 @@ offer-builder → icp-builder → persona-builder → [market-research · market
 | `tam` | Enchaîne `icp-builder` → `market-sizing` → `abm`, un seul livrable. |
 | `abm` | Tiers 1/2/3 calés sur la capacité, liste de comptes scorée, score d'engagement, règles de passage. |
 
-### 2. `lemlist` : outbound (11)
+### 2. `lemlist` : outbound (12)
 | Skill | Rôle |
 |---|---|
 | `list-builder` | De l'ICP et du persona à une recherche configurée dans Lemlist : comptes, contacts, signaux. |
@@ -63,6 +63,7 @@ offer-builder → icp-builder → persona-builder → [market-research · market
 | `cold-call-script` | Script d'appel à froid structuré. |
 | `copy-review` | Note, audite et réécrit un mail, un message LinkedIn ou une séquence. |
 | `copy-lemlist` | Remplit une campagne Lemlist multicanal par l'API (mails A/B, LinkedIn, tâches), deux brouillons avant déploiement. Skill maison, dirigeants de PME françaises. |
+| `regles-lemlist` | Règles de structure de Romain pour toute campagne Lemlist : tout en A/B, conditions ouverture puis clic, cliqueurs sortis, une phrase par ligne. |
 | `reply-handler` | Classer une réponse et écrire la bonne suite. |
 | `outbound-analyst` | Comparer une campagne aux benchmarks lemlist (244K+ campagnes). |
 
